@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>הערכת עובד/ת מנהלי/ת - טופס מקוון</title>
+  <style>
+    :root{--huji:#0b3d75;--accent:#00a3ad;--border:#d8dde6;--bg:#f5f7fb;--ink:#1d2433;--muted:#667085}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55} 
+    .shell{max-width:1100px;margin:auto;padding:24px}.toolbar{position:sticky;top:0;z-index:2;background:rgba(245,247,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 0;margin-bottom:18px}
+    .toolbar-inner{max-width:1100px;margin:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 24px}.actions{display:flex;gap:10px;flex-wrap:wrap}
+    button,.mailto{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.primary{background:var(--huji);color:#fff}.secondary{background:#fff;color:var(--huji);border:1px solid var(--border)}
+    .card{background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 28px rgba(16,24,40,.07);margin-bottom:16px;overflow:hidden}.section-title{background:#eef3f8;border-bottom:1px solid var(--border);padding:12px 18px;font-weight:800;color:var(--huji)}
+    .content{padding:18px}.header{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.brand{border:1px solid var(--border);padding:14px 18px;border-radius:14px;text-align:center;color:var(--huji);font-weight:800}.subtitle{color:#b42318;font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    label{font-weight:700;font-size:14px;margin-bottom:5px;display:block}.field{margin-bottom:12px} input,textarea,select{width:100%;border:1px solid #cfd6e2;border-radius:10px;padding:10px 12px;font:inherit;background:#fff} textarea{min-height:88px;resize:vertical}.checks{display:flex;gap:18px;flex-wrap:wrap}.checks label,.radio-row label{font-weight:500}.radio-row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.rating-table{width:100%;border-collapse:collapse;font-size:14px}.rating-table th,.rating-table td{border:1px solid var(--border);padding:8px;text-align:center}.rating-table td.item{text-align:right;font-weight:700;width:42%}.rating-table input{width:auto}.sign-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.note{color:var(--muted);font-size:13px}.footer-note{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+    @media(max-width:760px){.shell{padding:14px}.toolbar-inner{padding:0 14px}.grid,.grid2,.sign-grid,.header{grid-template-columns:1fr}.rating-table{font-size:12px}.rating-table th,.rating-table td{padding:6px}.actions{width:100%}button,.mailto{flex:1;justify-content:center}}
+
+    /* ייצוא אמין ל-PDF דרך חלון ההדפסה של הדפדפן: ללא html2canvas/html2pdf, שמייצרים עמודים ריקים בעברית/RTL */
+    @media print{
+      @page{size:A4 portrait;margin:4mm}
+      html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important;overflow:visible!important;font-size:11px!important;line-height:1.25!important}
+      .toolbar,.primary,.secondary{display:none!important}
+      .shell{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+      .card{box-shadow:none!important;border:1px solid #777!important;border-radius:0!important;margin:0 0 2mm 0!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important;background:#fff!important}
+      .card:last-of-type{margin-bottom:0!important}
+      .section-title{background:#e8e8e8!important;color:#000!important;border-bottom:1px solid #777!important;padding:1.3mm 2mm!important;font-size:12px!important;line-height:1.15!important}
+      .content{padding:2mm!important}
+      label{font-size:10.5px!important;margin-bottom:1mm!important;line-height:1.15!important}
+      .field{margin-bottom:1.5mm!important}
+      input,textarea,select{border:1px solid #777!important;border-radius:0!important;padding:1mm!important;background:#fff!important;color:#000!important;box-shadow:none!important;appearance:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:10.5px!important;line-height:1.15!important}
+      textarea{min-height:11mm!important;overflow:hidden!important;white-space:pre-wrap!important;resize:none!important}
+      .content > textarea, .field > textarea{min-height:15mm!important}
+      .rating-table{font-size:9.5px!important;page-break-inside:auto!important;break-inside:auto!important;line-height:1.12!important}
+      .rating-table tr{page-break-inside:avoid!important;break-inside:avoid!important}
+      .rating-table th,.rating-table td{padding:.8mm!important;border:1px solid #777!important}
+      .rating-table td.item{width:52%!important}
+      .grid{grid-template-columns:repeat(4,1fr)!important;gap:1.5mm!important}.grid2{grid-template-columns:repeat(2,1fr)!important;gap:1.5mm!important}.sign-grid{grid-template-columns:repeat(4,1fr)!important;gap:1.5mm!important}
+      .checks{gap:4mm!important}.radio-row{gap:2mm!important}
+      .page-break-before{break-before:auto!important;page-break-before:auto!important}
+      h1{font-size:17px!important;margin:0 0 1mm!important}.subtitle{font-size:10px!important}.brand{border:1px solid #777!important;border-radius:0!important;padding:2mm!important;font-size:11px!important}.note,.footer-note{color:#000!important;font-size:9.5px!important;margin:0!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar"><div class="toolbar-inner"><strong>טופס הערכת עובד/ת מנהלי/ת</strong><div class="actions"><button class="secondary" onclick="window.print()">הדפסה</button><button class="primary" onclick="downloadPDF()">המרה ל-PDF</button><button class="secondary" onclick="sendByEmail()">שליחה במייל</button></div></div></div>
+  <main class="shell" id="formToPdf">
+    <section class="card"><div class="content header"><div><h1>הערכת עובד/ת מנהלי/ת</h1><div class="subtitle">הטופס אינו משמש להערכה במחצית תקופת הניסיון. כל מוערך/ת רשאי/ת לראות את טופס ההערכה המלא.</div></div><div class="brand">האוניברסיטה העברית בירושלים<br><span style="font-size:13px">THE HEBREW UNIVERSITY OF JERUSALEM</span><br><span class="note">הוראת הנהלה 05-016</span></div></div></section>
+    <section class="card"><div class="section-title">סוג הערכה</div><div class="content checks"><label><input type="checkbox" name="type" value="תום תקופת ניסיון/קביעות בתפקיד"> תום תקופת ניסיון/קביעות בתפקיד</label><label><input type="checkbox" name="type" value="קידום בדרגה"> קידום בדרגה</label></div></section>
+    <section class="card"><div class="section-title">חלק א - פרטים אישיים של המוערך/ת</div><div class="content"><div class="grid"><div class="field"><label>שם פרטי ושם משפחה</label><input id="employeeName"></div><div class="field"><label>מספר זהות</label><input></div><div class="field"><label>יחידה</label><input></div><div class="field"><label>מעמד</label><select><option></option><option>ארעי/ת</option><option>קבוע/ה</option></select></div><div class="field"><label>תיאור משרה/תפקיד</label><input></div><div class="field"><label>מספר המשרה בתקן</label><input></div><div class="field"><label>מתח דרגות התפקיד</label><input></div><div class="field"><label>דרגה ודירוג נוכחיים</label><input></div><div class="field"><label>החל מיום</label><input type="date"></div><div class="field"><label>תאריך תחילת העבודה באוניברסיטה</label><input type="date"></div></div><div class="field"><label>תיאור תמציתי של התפקיד הנוכחי</label><textarea></textarea></div></div></section>
+    <section class="card"><div class="section-title">חלק ב - הערכת העובד/ת</div><div class="content"><p class="note">יש לדרג בסולם 1–5. ציון 5 מבטא הערכה גבוהה ביותר וציון 1 מבטא הערכה נמוכה.</p><table class="rating-table"><thead><tr><th>נושא</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>לא רלוונטי</th></tr></thead><tbody id="ratings"></tbody></table><div class="field" style="margin-top:14px"><label>11. חוות דעת קצרה על העובד/ת</label><textarea placeholder="תפיסה כללית, יכולת חשיבה, ידיעות כלליות, יכולת ייצוגית ועוד"></textarea></div></div></section>
+    <section class="card page-break-before"><div class="section-title">חלק ג - עמידה בדרישות התפקיד / קביעות בתפקיד בלבד</div><div class="content"><div class="field"><label>1. האם העובד/ת עמד/ה ברמת האנגלית המתאימה לתפקיד?</label><div class="checks"><label><input type="radio" name="english"> כן</label><label><input type="radio" name="english"> לא</label></div><textarea placeholder="אם לא, פרט/י הרשמה לבחינה חוזרת/קורס אנגלית וכו׳"></textarea></div><div class="grid2"><div class="field"><label>2. מועד תחילת הניסיון</label><input type="date"></div><div class="field"><label>האם העובד/ת עמד/ה בתקופת הניסיון?</label><div class="checks"><label><input type="radio" name="trial"> כן</label><label><input type="radio" name="trial"> לא</label></div></div></div><textarea placeholder="אם לא, פרט/י שיחות משוב וצרופות נדרשות"></textarea><div class="field"><label>3. האם הוגשה בקשה להארכת תקופת ניסיון?</label><div class="checks"><label><input type="radio" name="extend"> כן</label><label><input type="radio" name="extend"> לא</label></div><textarea placeholder="אם כן/לא, פרט/י לפי הנדרש בטופס"></textarea></div></div></section>
+    <section class="card"><div class="section-title">חלק ד - המלצה</div><div class="content"><div class="field"><label>1. קביעות בתפקיד / קידום בדרגה</label><div class="checks"><label><input type="radio" name="recommend"> ממליץ/ה</label><label><input type="radio" name="recommend"> לא ממליץ/ה</label></div><textarea placeholder="נימוקים"></textarea></div><label>2. אילו השתלמויות דרושות לעובד/ת?</label><div class="grid2"><input placeholder="2.1"><input placeholder="2.2"><input placeholder="2.3"><input placeholder="2.4"></div><div class="field"><label>3. האם לדעתך מתאים/ה העובד/ת לקידום בתפקיד במסגרת יחידתך?</label><div class="checks"><label><input type="radio" name="promotion"> כן</label><label><input type="radio" name="promotion"> לא</label></div><textarea placeholder="אם כן, פרט/י לאילו תפקידים"></textarea></div><div class="field"><label>4. הערות נוספות</label><textarea></textarea></div></div></section>
+    <section class="card page-break-before"><div class="section-title">חלק ה - סיכום תמציתי של שיחת המשוב</div><div class="content"><textarea style="min-height:180px"></textarea><div class="sign-grid"><div><label>שם ושם משפחה</label><input></div><div><label>תפקיד</label><input></div><div><label>תאריך</label><input type="date"></div><div><label>חתימה</label><input></div></div></div></section>
+    <section class="card"><div class="section-title">חלק ו - פרטי המעריך/ה ואישורו/ה</div><div class="content sign-grid"><div><label>שם ושם משפחה</label><input></div><div><label>תפקיד</label><input></div><div><label>תאריך</label><input type="date"></div><div><label>חתימה</label><input></div></div></section>
+    <section class="card"><div class="section-title">חלק ז - אישור מנהל/ת היחידה</div><div class="content"><textarea></textarea><div class="sign-grid"><div><label>שם ושם משפחה</label><input></div><div><label>תפקיד</label><input></div><div><label>תאריך</label><input type="date"></div><div><label>חתימה</label><input></div></div></div></section>
+    <section class="card"><div class="section-title">חלק ח - טיפול הנהלת כוח אדם</div><div class="content"><textarea></textarea><div class="grid2"><div><label>שם המטפל</label><input></div><div><label>תפקיד</label><input></div><div><label>תאריך</label><input type="date"></div><div><label>חתימה</label><input></div><div><label>שם הרכז המטפל</label><input></div><div><label>מספר מסמך</label><input></div></div></div></section>
+    <div class="footer-note">מבוסס על טופס 077, גרסה 4.1.21</div>
+  </main>
+  <script>
+    const items=['רמה מקצועית','ידיעות; שליטה בידיעות הדרושות לתפקיד (עיונית ומעשית)','כושר ביטוי בכתב ובעל פה','אחריות; שותפות במשימות, מסירות, חריצות ונוכחות בעבודה','איכות; טיב העבודה, שלמותה, דייקנות ומהימנות','תפוקה; יכולת הספק בעבודה ועמידה בלוח זמנים','שיתוף פעולה; מידת שיתוף הפעולה עם חברים לעבודה וקיום יחסים תקינים','תודעת שירות; יחס ללקוחות, אדיבות, סבלנות ויחסי אנוש','יוזמה ויצירתיות בעבודה (רעיונית וביצועית)','כושר ניהול והנעה; רלוונטי לתפקידי ניהול'];
+    const tbody=document.getElementById('ratings');
+    items.forEach((text,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="item">${i+1}. ${text}</td>`+[1,2,3,4,5].map(n=>`<td><input type="radio" name="r${i}" value="${n}"></td>`).join('')+`<td><input type="radio" name="r${i}" value="לא רלוונטי"></td>`;tbody.appendChild(tr)});
+    function beforeExport(){document.querySelectorAll('textarea').forEach(t=>t.textContent=t.value);document.querySelectorAll('input').forEach(i=>{if(['text','date','number','email','tel',''].includes(i.type)) i.setAttribute('value',i.value); if((i.type==='checkbox'||i.type==='radio')&&i.checked)i.setAttribute('checked','checked')});document.querySelectorAll('select').forEach(s=>Array.from(s.options).forEach(o=>o.defaultSelected=o.selected));}
+    function downloadPDF(){
+      beforeExport();
+      /* פעולה זו פותחת את חלון ההדפסה. ביעד יש לבחור: Save as PDF / שמירה כ-PDF. זו השיטה היציבה ביותר ושומרת על שוליים ומירכוז תקינים. */
+      window.print();
+    }
+    function sendByEmail(){beforeExport();const employee=document.getElementById('employeeName').value||'';const subject=encodeURIComponent('טופס הערכת עובד/ת מנהלי/ת '+employee);const body=encodeURIComponent('שלום,\nמצורף/יישלח בנפרד PDF של טופס הערכת עובד/ת מנהלי/ת.\n\nהערה: בדפדפן ללא שרת לא ניתן לצרף קובץ אוטומטית למייל. יש ללחוץ תחילה על "המרה ל-PDF" ולצרף את הקובץ שנוצר.');window.location.href=`mailto:?subject=${subject}&body=${body}`;}
+  </script>
+</body>
+</html>
